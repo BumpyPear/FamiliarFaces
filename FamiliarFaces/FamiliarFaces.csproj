@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+      <Author>dragondestroy372</Author>
+      <Name>FamiliarFaces</Name>
+      <InternalName>FamiliarFaces</InternalName>
+      <AssemblyVersion>0.0.0.1</AssemblyVersion>
+      <Punchline>Tracks how often you run into the same players.</Punchline>
+      <Description>FamiliarFaces keeps count of the players you cross paths with, with weekly, monthly, and all-time leaderboards.</Description>
+      <RepoUrl>https://github.com/BumpyPear/FamiliarFaces</RepoUrl>
+    <Version>0.0.0.1</Version>
+    <PackageProjectUrl>https://github.com/BumpyPear/FamiliarFaces</PackageProjectUrl>
+    <PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="..\Data\goat.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Visible>false</Visible>
+    </Content>
+  </ItemGroup>
+</Project>

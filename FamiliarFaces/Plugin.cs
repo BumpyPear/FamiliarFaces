@@ -1,12 +1,13 @@
-﻿using Dalamud.Game.Command;
+using Dalamud.Game.Command;
 using Dalamud.IoC;
 using Dalamud.Plugin;
 using System.IO;
 using Dalamud.Interface.Windowing;
 using Dalamud.Plugin.Services;
-using SamplePlugin.Windows;
+using FamiliarFaces.Windows;
+using Dalamud.Game.ClientState.Objects.SubKinds;
 
-namespace SamplePlugin;
+namespace FamiliarFaces;
 
 public sealed class Plugin : IDalamudPlugin
 {
@@ -17,12 +18,12 @@ public sealed class Plugin : IDalamudPlugin
     [PluginService] internal static IPlayerState PlayerState { get; private set; } = null!;
     [PluginService] internal static IDataManager DataManager { get; private set; } = null!;
     [PluginService] internal static IPluginLog Log { get; private set; } = null!;
-
+    [PluginService] internal static IObjectTable ObjectTable { get; private set; } = null!;
     private const string CommandName = "/pmycommand";
 
     public Configuration Configuration { get; init; }
 
-    public readonly WindowSystem WindowSystem = new("SamplePlugin");
+    public readonly WindowSystem WindowSystem = new("FamiliarFaces");
     private ConfigWindow ConfigWindow { get; init; }
     private MainWindow MainWindow { get; init; }
 
@@ -77,6 +78,16 @@ public sealed class Plugin : IDalamudPlugin
 
     private void OnCommand(string command, string args)
     {
+        foreach (var player in ObjectTable.PlayerObjects)
+        {
+            if (player is not IPlayerCharacter human)
+                continue;
+            if (human.GameObjectId == ObjectTable.LocalPlayer?.GameObjectId)
+                continue;
+            var name = human.Name.TextValue;
+            var world = human.HomeWorld.Value.Name.ToString();
+            Log.Information($"Saw: {name} @ {world}");
+        }
         // In response to the slash command, toggle the display status of our main ui
         MainWindow.Toggle();
     }
